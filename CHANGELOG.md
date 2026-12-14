@@ -1,0 +1,6 @@
+# Changelog
+
+## 0.1.0 (14 Dec 2026)
+
+First version: the clean-room `topo2d.rs` of the Generative Design Engine plugin (PR #245 there) with its
+solver parts, as a stand-alone crate. All 12 reference cases within 0.4 % of the plugin's earlier optimiser.
