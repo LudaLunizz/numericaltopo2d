@@ -14,7 +14,7 @@ commands; the [README](README.md) says what numericaltopo2d does.
 | `src/mma.rs` | method of moving asymptotes |
 | `examples/refcases.rs` | fixed reference cases, checked against `examples/topo2d-reference.json` |
 
-Needs a Rust toolchain (1.88 or newer); add the `wasm32-unknown-unknown` target for the WebAssembly check.
+`rust-toolchain.toml` pins the Rust version CI uses (rustup installs it, with clippy and the `wasm32-unknown-unknown` target).
 
 ## Before you open a pull request
 
@@ -24,7 +24,7 @@ These are what CI runs (`.github/workflows/`):
 cargo test
 cargo clippy --all-targets -- -D warnings
 cargo run --release --example refcases -- --check examples/topo2d-reference.json
-rustup target add wasm32-unknown-unknown && cargo build --release --target wasm32-unknown-unknown
+cargo build --release --target wasm32-unknown-unknown
 ```
 
 ## Conventions

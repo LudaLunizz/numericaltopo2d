@@ -1182,7 +1182,7 @@ pub fn optimise_timed(p: &Problem, clock: &dyn Fn() -> f64, mut step: impl FnMut
             df0.clear();
         }
 
-        if lightest && ((it >= half && (it - half) % 5 == 0) || it + 1 == p.max_iterations) {
+        if lightest && ((it >= half && (it - half).is_multiple_of(5)) || it + 1 == p.max_iterations) {
             snapshots.push(Snapshot { iteration: it, volume, stress_ratio, density: st.phys.clone() });
         }
         let row = Iteration { compliance, stress_ratio, volume, change, cg_iterations, cg_stop, levels };

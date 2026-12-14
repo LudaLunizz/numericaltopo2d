@@ -57,7 +57,8 @@ Andreassen et al. 2011 and Wang, Lazarov & Sigmund 2011 for the method only; Sva
 2010), textbook finite elements and our own research notes. It never opened the earlier version, its history,
 or the published 88/99-line codes or any port of them. The reference numbers came from running the earlier
 version as a black box (outputs only). The solver parts next to it (`mg2d`, `vcycle`, `linalg`, `overhang`,
-`mma`) are the plugin's own code, unchanged apart from leaving out its GPU path.
+`mma`) are the plugin's own code, unchanged apart from leaving out its GPU path and two lint updates
+(`as_chunks`, `is_multiple_of`) for Rust 1.88, the oldest version that builds it.
 
 ## Licence
 
