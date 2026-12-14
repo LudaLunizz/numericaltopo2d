@@ -20,11 +20,12 @@ Only the latest release (or the latest `main`, while there is no release) gets s
 
 ## What is in scope
 
-TODO(secure-tree): the parts of numericaltopo2d that touch files, the network, credentials or other programs.
+numericaltopo2d is a pure computation library: it reads no files, opens no network connections and runs no other programs. In scope: a crash (panic, abort) or unbounded memory or time on a `Problem` that `Problem::check` accepts, and any `unsafe` (the crate forbids it).
 
 ## What is not a vulnerability by itself
 
-TODO(secure-tree): known limits that are how it works.
+- Large grids take time and memory in proportion to their size; `Problem::check` caps a grid at 250,000 cells, and the caller decides the iteration count.
+- Results that are physically poor (an unconverged solve, a design that does not meet a stress limit) are reported in the output (`converged`, `stress_ratio`), not refused.
 
 ## Disclosure
 

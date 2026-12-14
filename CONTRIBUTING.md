@@ -5,14 +5,26 @@ commands; the [README](README.md) says what numericaltopo2d does.
 
 ## Setup
 
-TODO(secure-tree): table of the main paths and what they are, plus what is needed to build.
+| Path | What |
+|---|---|
+| `src/topo2d.rs` | the optimiser: problem setup, filter, projection, OC/MMA updates, stress measure |
+| `src/mg2d.rs`, `src/vcycle.rs` | geometric multigrid preconditioner for the 2D stiffness |
+| `src/linalg.rs` | dot product and the preconditioned CG loop |
+| `src/overhang.rs` | overhang (build direction) layer filter |
+| `src/mma.rs` | method of moving asymptotes |
+| `examples/refcases.rs` | fixed reference cases, checked against `examples/topo2d-reference.json` |
+
+Needs a Rust toolchain (1.88 or newer); add the `wasm32-unknown-unknown` target for the WebAssembly check.
 
 ## Before you open a pull request
 
 These are what CI runs (`.github/workflows/`):
 
 ```sh
-TODO(secure-tree): the exact CI commands
+cargo test
+cargo clippy --all-targets -- -D warnings
+cargo run --release --example refcases -- --check examples/topo2d-reference.json
+rustup target add wasm32-unknown-unknown && cargo build --release --target wasm32-unknown-unknown
 ```
 
 ## Conventions
