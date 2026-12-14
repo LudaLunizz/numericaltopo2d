@@ -162,7 +162,7 @@ impl Level {
 
     /// The next coarser level, or None when this grid cannot be halved.
     pub fn coarsen(&self) -> Option<Level> {
-        if self.nx % 2 != 0 || self.ny % 2 != 0 || self.nx < 4 || self.ny < 4 {
+        if !self.nx.is_multiple_of(2) || !self.ny.is_multiple_of(2) || self.nx < 4 || self.ny < 4 {
             return None;
         }
         let (cx, cy) = (self.nx / 2, self.ny / 2);
@@ -340,7 +340,7 @@ impl Level {
         // Then down each column to the coarse height.
         let mut out = vec![0.0; coarse_fixed.len()];
         for (tcol, ocol) in tall.chunks_exact(fw).zip(out.chunks_exact_mut(cw)) {
-            for (j, node) in tcol.chunks_exact(2).enumerate() {
+            for (j, node) in tcol.as_chunks::<2>().0.iter().enumerate() {
                 let (Some(&n0), Some(&n1)) = (node.first(), node.get(1)) else { continue };
                 let weight = if j % 2 == 0 { 1.0 } else { 0.5 };
                 if let Some([a, b]) = ocol.get_mut(2 * (j / 2)..2 * (j / 2) + 2) {
@@ -424,8 +424,8 @@ fn column_product<'a, T: 'a>(
     y0: &mut [f64],
     y1: &mut [f64],
 ) {
-    let mut out0 = y0.chunks_exact_mut(2);
-    let mut out1 = y1.chunks_exact_mut(2);
+    let mut out0 = y0.as_chunks_mut::<2>().0.iter_mut();
+    let mut out1 = y1.as_chunks_mut::<2>().0.iter_mut();
     let mut carry0 = [0.0f64; 2];
     let mut carry1 = [0.0f64; 2];
     for ((w0, w1), (k, m)) in u0.windows(4).step_by(2).zip(u1.windows(4).step_by(2)).zip(cells) {
