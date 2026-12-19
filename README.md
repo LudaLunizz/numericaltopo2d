@@ -62,4 +62,6 @@ version as a black box (outputs only). The solver parts next to it (`mg2d`, `vcy
 
 ## Licence
 
+Copyright © 2026 LudaLunizz.
+
 MIT, see [LICENSE](LICENSE).
