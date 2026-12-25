@@ -4,6 +4,8 @@ A 2D SIMP topology optimiser in Rust: it finds the stiffest (or the lightest) sh
 on a regular grid of square plane-stress cells. MIT licensed: free for anyone to use, also commercially.
 No dependencies besides `serde_json`, no `unsafe`, and it builds for WebAssembly.
 
+<img src="docs/demo.gif" width="860" alt="numericaltopo2d optimising a cantilever around a hole that must stay empty">
+
 It is the optimiser of the [Generative Design Engine](https://github.com/LudaLunizz/Generative-design-plugin-for-SolidCraft)
 plugin for SolidCraft, published on its own.
 
