@@ -1,6 +1,6 @@
 [package]
 name = "numericaltopo2d"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 rust-version = "1.88"
 description = "2D SIMP topology optimiser on a regular Q4 plane-stress grid: density filter, Heaviside projection, OC and MMA, multigrid-preconditioned CG; clean-room rewrite"
